@@ -5,105 +5,88 @@
   </picture>
 </h1>
 
-<p align="center"><b>Read the text. Explore its structure. Keep both connected.</b></p>
+<p align="center"><b>React 19 library for linked reading and visualization of structured, time-dependent text.</b></p>
 
-<p align="center">阅读文本，探索结构，保留两者之间的联系。</p>
+<p align="center">面向结构化、带时间文本的 React 19 联动阅读与可视化组件库。</p>
 
-<p align="center"><a href="https://github.com/SonghaiFan/structured-text">GitHub</a> · <a href="https://structured-text.vercel.app/">Live gallery / 在线展示</a> · <a href="https://structured-text.vercel.app/docs.html">Live docs / 在线文档</a> · <a href="docs/getting-started.md">Get started / 快速上手</a> · <a href="docs/api.md">Public API / 公开 API</a> · <a href="#explore-the-local-gallery--探索本地展示">Local gallery / 本地展示</a> · <a href="examples/minimal-react/README.md">React example / 独立 React 示例</a></p>
+<p align="center"><a href="https://structured-text.vercel.app/">Live / 在线访问</a> · <a href="https://structured-text.vercel.app/docs.html">Docs / 文档</a> · <a href="https://github.com/SonghaiFan/structured-text/issues">Issues</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/overview-dark.svg" />
   <img src=".github/brand/overview-light.svg" width="1200" alt="Structured Text workflow illustration; not an application screenshot." />
 </picture>
 
-Structured Text is a React library for reading and visualizing structured, time-dependent text. Articles, branching chats and events share one data model, while readers, timelines, tracks and graphs share selection and scope.
+Structured Text is a React 19 component library (`structured-text` and `structured-text/react`) where articles, branching chats, and events share one data model across linked readers, timelines, occurrence tracks, and relation graphs. Explore the live gallery and usage documentation at [structured-text.vercel.app](https://structured-text.vercel.app/) or browse [docs/README.md](docs/README.md).
 
-Structured Text 将结构化、带时间的文本变成可联动的 React 阅读与可视化组件。文章、分支聊天与事件共享同一底层数据模型；阅读器、时间线、轨道与关系图共享选择状态与 scope。
+Structured Text 是一个面向 React 19 的组件库（`structured-text` 与 `structured-text/react`），让文章、分支对话与事件共享同一数据模型，并在阅读器、时间线、出现轨道与关系图之间联动选择与作用域。访问 [structured-text.vercel.app](https://structured-text.vercel.app/) 体验在线展示与文档，或查看 [docs/README.md](docs/README.md)。
 
-## Build linked reading views / 构建联动阅读视图
+## Quick Start / 本地运行
 
-- **Keep text readable.** Use the reader, cards or conversation view without replacing the original content.<br>**保持文本可读。** 在不替代原始内容的前提下，使用阅读器、卡片或对话视图。
-- **Explore structure.** Show time, entities, topics and relationships in linked views.<br>**探索结构。** 在联动视图中呈现时间、实体、主题与关系。
-- **Share context.** One Provider owns data, selection and branches; a Scope defines the objects and filters used by its views.<br>**共享上下文。** 同一 Provider 管理数据、选择与分支，同一 Scope 定义其视图使用的对象范围与过滤条件。
+Prerequisites: Node.js 24+ (used in CI) and npm; consuming apps require React / React DOM 19 as peer dependencies.
 
-## Use the local package / 使用本地包
+前置环境：Node.js 24+（CI 环境版本）与 npm；消费项目需提供 React / React DOM 19 作为 peer dependencies。
 
-This is a React / React DOM 19 package distributed from source. Build it from this checkout, then install it in the consuming project.
+```bash
+git clone https://github.com/SonghaiFan/structured-text.git
+cd structured-text
+npm ci
 
-本包面向 React / React DOM 19，从源码构建后分发。在本仓库完成构建后，再安装到消费项目中。
-
-```sh
-# In this checkout
-npm install
-npm run build
-
-# In your consuming project
-npm install /absolute/path/to/structured-text
-```
-
-```tsx
-import { TextProvider, TextScope, TextReader } from 'structured-text/react';
-import 'structured-text/styles.css';
-
-// collection is a TextCollection; see the getting-started guide for complete data.
-<TextProvider data={collection}>
-  <TextScope level="items">
-    <div style={{ height: 600 }}><TextReader /></div>
-  </TextScope>
-</TextProvider>;
-```
-
-`structured-text` exports the data model, validation and adapters; `structured-text/react` exports components, hooks and prop types. Use public entries rather than deep-importing native renderers.
-
-`structured-text` 导出数据模型、校验与适配层；`structured-text/react` 导出组件、hooks 与 Props 类型。请使用公开入口，不要深层导入内部渲染器。
-
-## Explore the local gallery / 探索本地展示
-
-```sh
+# Start local gallery (/gallery.html), playground (/playground.html), and docs (/docs.html)
 npm run dev
 ```
 
-Open the Vite address printed in the terminal:
+To build the library from source and install it into a local consuming project:
 
-打开终端输出的 Vite 地址：
+从源码构建并在本地消费项目中安装：
 
-| Route / 路由 | Purpose / 用途 |
-| --- | --- |
-| `/` or `/gallery.html` | Browse components and article / chat / event examples<br>浏览组件以及文章、聊天、事件示例 |
-| `/playground.html` | Three linked multi-view scenarios<br>三场景多视图联动 |
-| `/docs.html` | Getting started, API, component and loading guides<br>上手、API、组件与按需加载指南 |
-
-`npm run build:site` creates the static site; `npm run preview` previews it. The [live gallery](https://structured-text.vercel.app/) and [documentation](https://structured-text.vercel.app/docs.html) deploy from this repository’s `main` branch using `vercel.json`. The [shared brand component](docs/brand-assets.md) belongs to this site rather than the library API.
-
-`npm run build:site` 构建静态站点，`npm run preview` 用于本地预览。[在线展示](https://structured-text.vercel.app/)与[在线文档](https://structured-text.vercel.app/docs.html)通过 `vercel.json` 从本仓库 `main` 分支部署。[共享品牌组件](docs/brand-assets.md)属于展示站点，不属于组件库公开 API。
-
-## Verify real package integration / 验证真实包接入
-
-```sh
-npm run check
-npm test
-npm run prepare:consumer
-npm run build:consumer
-npm --prefix examples/minimal-react run preview
+```bash
+npm run build
+# In your consuming project:
+npm install /absolute/path/to/structured-text
 ```
 
-The independent React example uses the packed library, without source aliases. See [the consumer example](examples/minimal-react/README.md), [bundling and lazy loading](docs/bundling.md) and [maintenance](docs/maintaining.md).
+Import core models/adapters from `structured-text`, React components/hooks from `structured-text/react`, and stylesheets from `structured-text/styles.css` (or per-view `./styles/*.css`); avoid deep-importing `src/native/`.
 
-独立 React 示例直接使用打包后的产物，不依赖源码路径别名。详见[接入示例](examples/minimal-react/README.md)、[打包与懒加载指南](docs/bundling.md)以及[开发与维护](docs/maintaining.md)。
+请从 `structured-text` 导入数据模型与适配层，从 `structured-text/react` 导入组件与 hooks，从 `structured-text/styles.css`（或按需 `./styles/*.css`）导入样式；不要深层导入 `src/native/`。
 
-## Documentation / 文档
+## Architecture & Structure / 技术栈与目录结构
 
-[Getting started / 快速上手](docs/getting-started.md) · [Public API / 公开 API](docs/api.md) · [Composition / 组合方式](docs/composition.md) · [Gallery / 组件展示](docs/gallery.md) · [Documentation index / 文档目录](docs/README.md)
+- **Stack**: React 19, TypeScript 5.7, Vite 6, D3 7 (`d3`, `d3-dag`, `d3-transition`), Fuse.js, Radix UI Select, Tailwind CSS 3, Node test runner + `tsx`.<br>**技术栈**：React 19、TypeScript 5.7、Vite 6、D3 7（`d3`、`d3-dag`、`d3-transition`）、Fuse.js、Radix UI Select、Tailwind CSS 3、Node 测试运行器 + `tsx`。
 
-The existing detailed guides are in Chinese. Active native renderers remain in `src/native/`; archived comparison copies are not public package entries.
+```text
+src/                      Library source (index.ts, adapters/, chat/, collection/, react/, native/, styles/)
+example/                  Local gallery, playground (/playground.html), and docs site deployed via vercel.json
+examples/minimal-react/   Standalone React consumer verifying the packed library without source aliases
+tests/                    Unit and contract tests (*.test.ts) executed via node --import tsx --test
+scripts/                  Style compilation, doc generation, asset copy, consumer prep, and license notices
+docs/                     Getting started, API, composition, bundling, and maintenance guides
+```
 
-现有详细指南以中文撰写。正在使用的原生渲染器保留在 `src/native/`，归档的对照副本不属于公开包入口。
+## Development & Testing / 开发与测试
+
+| Command / 命令 | Description / 说明 |
+| --- | --- |
+| `npm run dev` | Start Vite dev server for gallery, playground, and docs<br>启动展示站、Playground 与文档的 Vite 开发服务器 |
+| `npm run check` | Run TypeScript type checking (`tsc --noEmit`)<br>运行 TypeScript 类型检查（`tsc --noEmit`） |
+| `npm test` | Run all unit tests (`node --import tsx --test tests/*.test.ts`)<br>运行全部单元测试 |
+| `npm run build` | Compile styles, library ESM bundles, `.d.ts` types, and assets into `dist/`<br>构建样式、ESM 产物、类型声明并复制到 `dist/` |
+| `npm run build:site` | Generate docs and build the static gallery/docs site<br>生成文档并构建静态展示站点 |
+| `npm run preview` | Preview the built static site locally<br>本地预览已构建的静态站点 |
+| `npm run prepare:consumer` | Build library and install packed tarball into `examples/minimal-react`<br>构建组件库并打包安装到 `examples/minimal-react` |
+| `npm run build:consumer` | Build the independent consumer example (`examples/minimal-react`)<br>构建独立的消费者接入示例（`examples/minimal-react`） |
+| `npm run format` | Format source, examples, tests, and `README.md` with Prettier<br>使用 Prettier 格式化源码、示例、测试与 `README.md` |
+
+## Contributing / 参与贡献
+
+1. Fork this repository and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建开发分支。
+2. Run `npm run check`, `npm test`, `npm run build`, and `npm run build:site` locally (plus `prepare:consumer` / `build:consumer` when changing public exports); see [docs/maintaining.md](docs/maintaining.md).<br>在本地运行 `npm run check`、`npm test`、`npm run build` 与 `npm run build:site`（改动公开导出时同时验证 `prepare:consumer` 与 `build:consumer`），详见 [docs/maintaining.md](docs/maintaining.md)。
+3. Open a pull request with a clear summary of changes.<br>提交包含清晰改动说明的 Pull Request。
 
 ## License / 许可证
 
-Original project code is available under the [MIT license](LICENSE). Third-party code, fonts and media retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+Original project code is available under the [MIT License](LICENSE). Third-party code, fonts, and media retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-本项目原创代码采用 [MIT 许可证](LICENSE)。第三方代码、字体和媒体保留各自的许可证，见[第三方声明](THIRD_PARTY_NOTICES.md)。
+本项目原创代码采用 [MIT 许可证](LICENSE)。第三方代码、字体与媒体保留各自许可证，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 
