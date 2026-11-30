@@ -63,7 +63,7 @@ Open the Vite address printed in the terminal:
 | `/playground.html` | Three linked multi-view scenarios |
 | `/docs.html` | Getting started, API, component and loading guides |
 
-`npm run build:site` creates the static site; `npm run preview` previews it. The [shared brand component](docs/brand-assets.md) belongs to this site rather than the library API.
+`npm run build:site` creates the static site; `npm run preview` previews it. The [live gallery](https://structured-text.vercel.app/) and [documentation](https://structured-text.vercel.app/docs.html) deploy from this repository’s `main` branch using `vercel.json`. The [shared brand component](docs/brand-assets.md) belongs to this site rather than the library API.
 
 ## Verify real package integration
 
