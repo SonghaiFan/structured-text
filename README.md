@@ -7,7 +7,7 @@
 
 <p align="center"><b>Read the text. Explore its structure. Keep both connected.</b></p>
 
-<p align="center"><a href="docs/getting-started.md">Get started</a> · <a href="docs/api.md">Public API</a> · <a href="#explore-the-local-gallery">Local gallery</a> · <a href="examples/minimal-react/README.md">React example</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center"><a href="https://github.com/SonghaiFan/structured-text">GitHub</a> · <a href="https://structured-text.vercel.app/">Live gallery</a> · <a href="https://structured-text.vercel.app/docs.html">Live docs</a> · <a href="docs/getting-started.md">Get started</a> · <a href="docs/api.md">Public API</a> · <a href="#explore-the-local-gallery">Local gallery</a> · <a href="examples/minimal-react/README.md">React example</a> · <a href="README.zh-CN.md">中文</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/overview-dark.svg" />
@@ -93,8 +93,8 @@ The existing detailed guides are in Chinese. Active native renderers remain in `
   <a href="https://github.com/SonghaiFan/token-flow"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/token-flow.svg" width="32" height="32" alt="Token Flow" title="Token Flow" /></a>&nbsp;
   <a href="https://github.com/SonghaiFan/aboard"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/aboard.svg" width="32" height="32" alt="Aboard" title="Aboard" /></a>&nbsp;
   <a href="https://github.com/SonghaiFan/roc-ui"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/roc.svg" width="32" height="32" alt="ROC" title="ROC" /></a>&nbsp;
-  <a href="https://github.com/SonghaiFan/structured-text"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/structured-text.svg" width="32" height="32" alt="Structured Text" title="Structured Text · local package" /></a>&nbsp;
-  <a href="https://github.com/SonghaiFan/tasty-text"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/tasty-text.svg" width="32" height="32" alt="Tasty Text" title="Tasty Text" /></a>
+  <a href="https://structured-text.vercel.app/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/structured-text.svg" width="32" height="32" alt="Structured Text" title="Structured Text" /></a>&nbsp;
+  <a href="https://songhaifan.github.io/tasty-text/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/tasty-text.svg" width="32" height="32" alt="Tasty Text" title="Tasty Text" /></a>
 </p>
 
 <p align="center"><a href="https://github.com/SonghaiFan/rea">REA</a> · <a href="https://github.com/SonghaiFan/franklin-comments">Franklin Comments</a> · <a href="https://github.com/SonghaiFan/obsidian-blog-publisher">Obsidian Blog Publisher</a></p>

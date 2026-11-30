@@ -7,7 +7,7 @@
 
 <p align="center"><b>阅读文本，探索结构，保留两者之间的联系。</b></p>
 
-<p align="center"><a href="docs/getting-started.md">3 分钟上手</a> · <a href="docs/api.md">公开 API</a> · <a href="docs/README.md">文档目录</a> · <a href="examples/minimal-react/README.md">独立 React 示例</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/SonghaiFan/structured-text">GitHub</a> · <a href="https://structured-text.vercel.app/">在线展示</a> · <a href="https://structured-text.vercel.app/docs.html">在线文档</a> · <a href="docs/getting-started.md">3 分钟上手</a> · <a href="docs/api.md">公开 API</a> · <a href="docs/README.md">文档目录</a> · <a href="examples/minimal-react/README.md">独立 React 示例</a> · <a href="README.md">English</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/overview-dark.svg" />
@@ -16,11 +16,11 @@
 
 Structured Text 将结构化、带时间的文本变成可联动的 React 阅读与可视化组件。文章、分支聊天、事件使用同一底层模型；阅读器、卡片、关系图、实体 / 主题轨道和工作台共享选择与 scope。
 
-保留现有组件的 UI 与交互，按实际任务组合视图。当前包为 private 本地包，需要从本地源码构建后接入 React 19 项目。详见 [品牌资源](docs/brand-assets.md)。
+保留现有组件的 UI 与交互，按实际任务组合视图。当前从公开仓库的源码构建后接入 React 19 项目。详见 [品牌资源](docs/brand-assets.md)。
 
 ## 接入
 
-当前为 private 本地包，需要 React / React DOM 19。在本仓库运行 `npm install` 和 `npm run build`，消费项目通过 `npm install /绝对路径/structured-text` 安装。
+从本仓库的源码构建安装，需要 React / React DOM 19。在本仓库运行 `npm install` 和 `npm run build`，消费项目通过 `npm install /绝对路径/structured-text` 安装。
 
 ```tsx
 import { TextProvider, TextScope, TextReader } from 'structured-text/react';
@@ -63,8 +63,8 @@ import 'structured-text/styles.css';
   <a href="https://github.com/SonghaiFan/token-flow"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/token-flow.svg" width="32" height="32" alt="Token Flow" title="Token Flow" /></a>&nbsp;
   <a href="https://github.com/SonghaiFan/aboard"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/aboard.svg" width="32" height="32" alt="Aboard" title="Aboard" /></a>&nbsp;
   <a href="https://github.com/SonghaiFan/roc-ui"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/roc.svg" width="32" height="32" alt="ROC" title="ROC" /></a>&nbsp;
-  <a href="https://github.com/SonghaiFan/structured-text"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/structured-text.svg" width="32" height="32" alt="Structured Text" title="Structured Text · local package" /></a>&nbsp;
-  <a href="https://github.com/SonghaiFan/tasty-text"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/tasty-text.svg" width="32" height="32" alt="Tasty Text" title="Tasty Text" /></a>
+  <a href="https://structured-text.vercel.app/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/structured-text.svg" width="32" height="32" alt="Structured Text" title="Structured Text" /></a>&nbsp;
+  <a href="https://songhaifan.github.io/tasty-text/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/tasty-text.svg" width="32" height="32" alt="Tasty Text" title="Tasty Text" /></a>
 </p>
 
 <p align="center"><a href="https://github.com/SonghaiFan/rea">REA</a> · <a href="https://github.com/SonghaiFan/franklin-comments">Franklin Comments</a> · <a href="https://github.com/SonghaiFan/obsidian-blog-publisher">Obsidian Blog Publisher</a></p>
