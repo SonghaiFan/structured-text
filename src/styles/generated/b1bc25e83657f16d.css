@@ -1,0 +1,6 @@
+.st-original :is(.ml-auto) { margin-left: auto
+}
+.st-original :is(.mr-2) { margin-right: 0.5rem
+}
+.st-original :is(.mr-8) { margin-right: 2rem
+}

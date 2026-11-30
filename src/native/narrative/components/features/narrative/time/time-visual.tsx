@@ -1,0 +1,686 @@
+import type { TimeRenderBridge } from "../shared/time-bridge";
+("use client");
+
+import { NarrativeEvent } from "../../../../types/lite";
+import { useEffect, useRef, useCallback } from "react";
+import * as d3 from "d3";
+import { TIME_CONFIG } from "./time-config";
+import { useTooltip } from "../../../../contexts/tooltip-context";
+import { useCenterControl } from "../../../../contexts/center-control-context";
+import {
+  processEvents,
+  getSortedPoints,
+  getScales,
+  getTimeDimensions,
+  createAxes,
+  DataPoint,
+} from "./time-visual-utils";
+import { getSentimentColor } from "../shared/color-utils";
+import {
+  applyPillGeometry,
+  createSinglePillHandlers,
+} from "../shared/pill-component";
+
+interface TimeVisualProps {
+  bridge?: TimeRenderBridge;
+  events: NarrativeEvent[];
+  showReference?: boolean;
+  referenceLabel?: string;
+  minHeight?: number;
+  metadata: {
+    publishDate: string;
+  };
+}
+
+export function NarrativeTimeVisual({
+  events,
+  metadata,
+  showReference = true,
+  minHeight,
+  bridge,
+  referenceLabel = "Current",
+}: TimeVisualProps) {
+  const { selectedEventId, setSelectedEventId } = useCenterControl();
+  const svgRef = useRef<SVGSVGElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const resizeObserverRef = useRef<ResizeObserver | null>(null);
+  const selectedNodeRef = useRef<SVGRectElement | null>(null);
+  const xScaleRef = useRef<any>(null); // store xScale for guide line calculations
+  const { showTooltip, hideTooltip, updatePosition } = useTooltip();
+
+  // Function to update node styles based on selectedEventId
+  const updateSelectedEventStyles = useCallback(() => {
+    if (!svgRef.current) return;
+
+    // Reset all points to default style
+    d3.select(svgRef.current)
+      .selectAll(".point")
+      .attr("stroke", "black")
+      .attr("stroke-width", TIME_CONFIG.point.strokeWidth);
+
+    // Get guide lines group
+    const guideLines = d3.select(svgRef.current).select(".guide-lines");
+
+    // If we have a selected event, highlight it and show guide lines
+    if (selectedEventId !== null && selectedEventId !== undefined) {
+      // Find points with matching event index
+      const selectedPoints = d3
+        .select(svgRef.current)
+        .selectAll(`.point[data-event-index="${selectedEventId}"]`);
+
+      if (!selectedPoints.empty()) {
+        // Update point style
+        selectedPoints.attr("stroke", TIME_CONFIG.highlight.color);
+
+        // Get the selected point's position
+        const selectedPoint = selectedPoints.node() as SVGRectElement;
+        const x = parseFloat(selectedPoint.getAttribute("x") || "0");
+        const width = parseFloat(selectedPoint.getAttribute("width") || "0");
+        const y = parseFloat(selectedPoint.getAttribute("y") || "0");
+        const height = parseFloat(selectedPoint.getAttribute("height") || "0");
+
+        const centerY = y + height / 2;
+        const datum: any = d3.select(selectedPoint).datum();
+        const scale = xScaleRef.current;
+        const hasRealTime = datum?.hasRealTime;
+        const realTime = datum?.realTime;
+        const isDateRange = hasRealTime && Array.isArray(realTime) && scale;
+
+        // Always update horizontal line
+        guideLines
+          .style("display", "block")
+          .select(".horizontal")
+          .attr("y1", centerY)
+          .attr("y2", centerY);
+
+        // Hide all vertical variants first
+        guideLines.selectAll(".guide-line.vertical").style("display", "none");
+        guideLines.selectAll(".guide-label").style("display", "none");
+
+        if (isDateRange) {
+          const [startDate, endDate] = realTime as [Date, Date];
+          const startX = scale(startDate);
+          const endX = scale(endDate);
+          // Start line
+          guideLines
+            .select(".vertical.start")
+            .style("display", "block")
+            .attr("x1", startX)
+            .attr("x2", startX);
+          // End line
+          guideLines
+            .select(".vertical.end")
+            .style("display", "block")
+            .attr("x1", endX)
+            .attr("x2", endX);
+          // Labels
+          guideLines
+            .select(".guide-label.start")
+            .style("display", "block")
+            .attr("x", startX - 5)
+            .text(
+              bridge?.formatDate?.(startDate) ?? startDate.toLocaleDateString(),
+            );
+          guideLines
+            .select(".guide-label.end")
+            .style("display", "block")
+            .attr("x", endX + 5)
+            .text(
+              bridge?.formatDate?.(endDate) ?? endDate.toLocaleDateString(),
+            );
+        } else {
+          // Single date vertical line at center (for single point pill center)
+          const singleX = x + width / 2;
+          guideLines
+            .select(".vertical.single")
+            .style("display", "block")
+            .attr("x1", singleX)
+            .attr("x2", singleX);
+          // Single date label if we have a date
+          if (hasRealTime && realTime && scale) {
+            const date = Array.isArray(realTime) ? realTime[0] : realTime;
+            guideLines
+              .select(".guide-label.start")
+              .style("display", "block")
+              .attr("x", singleX - 5)
+              .text(bridge?.formatDate?.(date) ?? date.toLocaleDateString());
+          }
+        }
+
+        // Store and scroll the selected node into view
+        selectedNodeRef.current = selectedPoint;
+        if (!bridge)
+          selectedNodeRef.current.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+      }
+    } else {
+      // Hide guide lines when no point is selected
+      guideLines.style("display", "none");
+    }
+  }, [selectedEventId, bridge]);
+
+  // Create and render lead titles
+  const renderLeadTitles = useCallback(
+    (
+      g: d3.Selection<SVGGElement, unknown, null, undefined>,
+      leadTitlePoints: any[],
+      yScale: d3.ScaleLinear<number, number>,
+      width: number,
+    ) => {
+      const leadTitles = g
+        .append("g")
+        .attr("class", "lead-titles")
+        .selectAll(".lead-title")
+        .data(leadTitlePoints)
+        .enter()
+        .append("g")
+        .attr("class", "lead-title-group");
+
+      // Add dashed lines for lead titles
+      leadTitles
+        .append("line")
+        .attr("class", "lead-title-line")
+        .attr("x1", 0)
+        .attr("x2", width)
+        .attr("y1", (d) => yScale(d.narrativeTime))
+        .attr("y2", (d) => yScale(d.narrativeTime))
+        .attr("stroke", "#94a3b8")
+        .attr("stroke-width", 1)
+        .attr("stroke-dasharray", "4,4")
+        .attr("opacity", 0.5);
+
+      // Add lead title text with wrapping
+      leadTitles.each(function (d) {
+        const text = d3
+          .select(this)
+          .append("text")
+          .attr("x", -TIME_CONFIG.margin.left + 10)
+          .attr("y", yScale(d.narrativeTime))
+          .attr("dy", "0.32em")
+          .attr("text-anchor", "start")
+          .attr("fill", "#64748b")
+          .style("font-size", "12px")
+          .style("font-weight", "500");
+
+        const maxWidth = TIME_CONFIG.margin.left - 30;
+        const words = (d.event.lead_title ?? "").split(/\s+/);
+        let line: string[] = [];
+        let lineNumber = 0;
+        let tspan = text
+          .append("tspan")
+          .attr("x", -TIME_CONFIG.margin.left + 10)
+          .attr("dy", 0);
+
+        for (let word of words) {
+          line.push(word);
+          tspan.text(line.join(" "));
+
+          if (tspan.node()!.getComputedTextLength() > maxWidth) {
+            line.pop();
+            tspan.text(line.join(" "));
+            line = [word];
+            tspan = text
+              .append("tspan")
+              .attr("x", -TIME_CONFIG.margin.left + 10)
+              .attr("dy", "1.1em")
+              .text(word);
+            lineNumber++;
+          }
+        }
+
+        // Adjust vertical position to center multi-line text
+        const totalHeight = lineNumber * 1.1;
+        text
+          .selectAll("tspan")
+          .attr("dy", (_, i) => `${i === 0 ? -totalHeight / 2 : 1.1}em`);
+      });
+    },
+    [],
+  );
+
+  // Create and render guide lines
+  const renderGuideLines = useCallback(
+    (
+      g: d3.Selection<SVGGElement, unknown, null, undefined>,
+      width: number,
+      height: number,
+    ) => {
+      const guideLines = g
+        .append("g")
+        .attr("class", "guide-lines")
+        .style("display", "none");
+      // Horizontal line (center alignment along narrative time row)
+      guideLines
+        .append("line")
+        .attr("class", "guide-line horizontal")
+        .attr("x1", -TIME_CONFIG.margin.left)
+        .attr("x2", width + TIME_CONFIG.margin.right)
+        .attr("stroke", "#3b82f6")
+        .attr("stroke-width", 2);
+      // Vertical start line
+      guideLines
+        .append("line")
+        .attr("class", "guide-line vertical start")
+        .attr("y1", -TIME_CONFIG.margin.top)
+        .attr("y2", height + TIME_CONFIG.margin.bottom + 1000)
+        .attr("stroke", "#3b82f6")
+        .attr("stroke-width", 2)
+        .style("display", "none");
+      // Vertical end line for ranges
+      guideLines
+        .append("line")
+        .attr("class", "guide-line vertical end")
+        .attr("y1", -TIME_CONFIG.margin.top)
+        .attr("y2", height + TIME_CONFIG.margin.bottom + 1000)
+        .attr("stroke", "#3b82f6")
+        .attr("stroke-width", 2)
+        .style("display", "none");
+      // Single date vertical line
+      guideLines
+        .append("line")
+        .attr("class", "guide-line vertical single")
+        .attr("y1", -TIME_CONFIG.margin.top)
+        .attr("y2", height + TIME_CONFIG.margin.bottom + 1000)
+        .attr("stroke", "#3b82f6")
+        .attr("stroke-width", 2)
+        .style("display", "none");
+      // Start date label
+      guideLines
+        .append("text")
+        .attr("class", "guide-label start")
+        .attr("y", -TIME_CONFIG.margin.top + 12)
+        .attr("fill", "#3b82f6")
+        .attr("font-size", "12px")
+        .attr("font-weight", "500")
+        .attr("text-anchor", "end")
+        .style("display", "none");
+      // End date label
+      guideLines
+        .append("text")
+        .attr("class", "guide-label end")
+        .attr("y", -TIME_CONFIG.margin.top + 12)
+        .attr("fill", "#3b82f6")
+        .attr("font-size", "12px")
+        .attr("font-weight", "500")
+        .attr("text-anchor", "start")
+        .style("display", "none");
+
+      return guideLines;
+    },
+    [],
+  );
+
+  // Handle point interactions
+  const handlePointInteractions = useCallback(
+    (
+      pointsGroup: d3.Selection<SVGGElement, unknown, null, undefined>,
+      dataPoints: DataPoint[],
+      labelsGroup: d3.Selection<SVGGElement, unknown, null, undefined>,
+      xScale: any,
+      yScale: d3.ScaleLinear<number, number>,
+      publishX: number,
+    ) => {
+      const pillHandlers = createSinglePillHandlers<DataPoint>({
+        radius: TIME_CONFIG.point.radius,
+        hoverRadius: TIME_CONFIG.point.hoverRadius,
+        xScale,
+        getBaseY: (d) => yScale(d.narrativeTime),
+        getFallbackX: (d) => (d.hasRealTime ? undefined : publishX),
+        showTooltip: (d, event) =>
+          showTooltip(d.event, event.clientX, event.clientY, "time"),
+        hideTooltip,
+        updatePosition,
+        onMouseEnterExtra: (_node, _event, d) => {
+          if (!d.hasRealTime) return;
+          const label = labelsGroup.select(`.label-container-${d.index}`);
+          if (!label.empty()) {
+            label
+              .select(".label-background")
+              .transition()
+              .duration(150)
+              .attr("filter", "drop-shadow(0 2px 4px rgba(0,0,0,0.08))")
+              .attr("stroke", "#3b82f6");
+
+            label
+              .select(".connector")
+              .transition()
+              .duration(150)
+              .attr("stroke", "#3b82f6")
+              .attr("stroke-width", 2);
+          }
+        },
+        onMouseLeaveExtra: (_node, _event, d) => {
+          if (!d.hasRealTime) return;
+          const label = labelsGroup.select(`.label-container-${d.index}`);
+          if (!label.empty()) {
+            label
+              .select(".label-background")
+              .transition()
+              .duration(150)
+              .attr("filter", "drop-shadow(0 1px 1px rgba(0,0,0,0.05))")
+              .attr("stroke", "#94a3b8");
+
+            label
+              .select(".connector")
+              .transition()
+              .duration(150)
+              .attr("stroke", "#94a3b8")
+              .attr("stroke-width", 1);
+          }
+        },
+        onClick: (_node, event, d) => {
+          hideTooltip();
+          const newId =
+            d.event.index === selectedEventId ? null : d.event.index;
+          setSelectedEventId(newId);
+          event.stopPropagation();
+        },
+      });
+
+      pointsGroup
+        .selectAll(".point")
+        .data(dataPoints)
+        .enter()
+        .append("rect")
+        .attr("class", (d) => `point point-${d.index}`)
+        .each(function (d) {
+          applyPillGeometry(d3.select(this), {
+            realTime: d.realTime,
+            xScale,
+            radius: TIME_CONFIG.point.radius,
+            baseY: yScale(d.narrativeTime),
+            fallbackX: d.hasRealTime ? undefined : publishX,
+          });
+        })
+        .attr("fill", (d) =>
+          getSentimentColor(d.event.topic.sentiment.polarity),
+        )
+        .attr("stroke", "black")
+        .attr("stroke-width", TIME_CONFIG.point.strokeWidth)
+        .attr("stroke-dasharray", (d) => (d.hasRealTime ? "none" : "2,2"))
+        .style("cursor", "pointer")
+        .attr("data-event-index", (d) => d.event.index)
+        .attr("data-has-real-time", (d) => d.hasRealTime)
+        .on("mouseenter", pillHandlers.mouseEnter)
+        .on("mousemove", pillHandlers.mouseMove)
+        .on("mouseleave", pillHandlers.mouseLeave)
+        .on("click", pillHandlers.click);
+    },
+    [
+      selectedEventId,
+      setSelectedEventId,
+      showTooltip,
+      hideTooltip,
+      updatePosition,
+    ],
+  );
+
+  // Function to update the visualization
+  const updateVisualization = useCallback(() => {
+    if (
+      !events.length ||
+      !svgRef.current ||
+      !containerRef.current ||
+      !headerRef.current
+    )
+      return;
+
+    // Clear previous content
+    d3.select(svgRef.current).selectAll("*").remove();
+    d3.select(headerRef.current).selectAll("*").remove();
+
+    // Process data points
+    const { dataPoints, leadTitlePoints } = processEvents(events);
+    const sortedPoints = getSortedPoints(dataPoints);
+
+    // Determine dynamic width (prefer parent width to adapt when outer layout resizes)
+    const measuredWidth =
+      containerRef.current.parentElement?.clientWidth ||
+      containerRef.current.clientWidth;
+
+    // Calculate dimensions based on measured outer width
+    const { containerWidth, containerHeight, width, height } =
+      getTimeDimensions(measuredWidth, events.length, minHeight);
+
+    // Create scales
+    const publishDate = new Date(metadata.publishDate);
+    const { xScale, yScale } = getScales(dataPoints, width, height, bridge);
+    xScaleRef.current = xScale;
+    const publishX = xScale(publishDate);
+
+    // Setup SVG
+    const svg = d3
+      .select(svgRef.current)
+      .attr("width", containerWidth)
+      .attr("height", containerHeight);
+
+    // Create header
+    const headerContainer = d3
+      .select(headerRef.current)
+      .style("width", `${containerWidth}px`);
+
+    const headerContent = headerContainer
+      .append("div")
+      .style("margin-left", `${TIME_CONFIG.margin.left}px`)
+      .style("width", `${width}px`);
+
+    // Create axes
+    const { xAxis, yAxis } = createAxes(xScale, yScale);
+
+    // Add x-axis to header
+    const headerSvg = headerContent
+      .append("svg")
+      .attr("width", width + TIME_CONFIG.margin.right)
+      .attr("height", "40")
+      .style("overflow", "visible");
+
+    headerSvg
+      .append("g")
+      .attr("class", "x-axis")
+      .attr("transform", `translate(0,30)`)
+      .call(xAxis)
+      .style("font-size", `${TIME_CONFIG.axis.fontSize}px`)
+      .call((g) => g.select(".domain").remove())
+      .call((g) => g.selectAll(".tick line").attr("stroke", "#94a3b8"));
+
+    // Create main group with proper margins
+    const g = svg
+      .append("g")
+      .attr(
+        "transform",
+        `translate(${TIME_CONFIG.margin.left},${TIME_CONFIG.margin.top})`,
+      );
+
+    // Add vertical line for published date
+    if (showReference)
+      g.append("line")
+        .attr("class", "publish-date-line")
+        .attr("x1", publishX)
+        .attr("x2", publishX)
+        .attr("y1", 0)
+        .attr("y2", height)
+        .attr("stroke", "#64748b")
+        .attr("stroke-width", 1)
+        .attr("stroke-dasharray", "4,4")
+        .attr("opacity", 0.6);
+
+    // Add guide lines
+    renderGuideLines(g, width, height);
+
+    if (showReference)
+      g.append("text")
+        .attr("class", "publish-date-label")
+        .attr("x", publishX)
+        .attr("y", -8)
+        .attr("text-anchor", "middle")
+        .attr("fill", "#64748b")
+        .attr("font-size", "10px")
+        .text(referenceLabel);
+
+    // Add y-axis
+    g.append("g")
+      .attr("class", "y-axis")
+      .call(yAxis)
+      .style("font-size", `${TIME_CONFIG.axis.fontSize}px`)
+      .call((g) => g.select(".domain").remove())
+      .call((g) => g.selectAll(".tick line").attr("stroke", "#94a3b8"));
+
+    // Add lead titles
+    renderLeadTitles(g, leadTitlePoints, yScale, width);
+
+    // Build path segments so each segment connects:
+    // latest end date of source range  -> earliest start date of target range
+    // For single-date events, the date acts as both start & end.
+    // Independent segments: (source,target) pairs.
+    const pathD =
+      sortedPoints.length > 1
+        ? sortedPoints
+            .slice(0, -1)
+            .map((source, i) => {
+              const target = sortedPoints[i + 1];
+              if (
+                bridge?.connections &&
+                !bridge.connections.has(
+                  `${source.event.index}:${target.event.index}`,
+                )
+              )
+                return "";
+              // latest end of source
+              const startX = source.hasRealTime
+                ? Array.isArray(source.realTime)
+                  ? xScale(source.realTime[1])
+                  : xScale(source.realTime as Date)
+                : publishX;
+              // earliest start of target
+              const endX = target.hasRealTime
+                ? Array.isArray(target.realTime)
+                  ? xScale(target.realTime[0])
+                  : xScale(target.realTime as Date)
+                : publishX;
+              const startY = yScale(source.narrativeTime);
+              const endY = yScale(target.narrativeTime);
+              return `M${startX},${startY} L${endX},${endY}`;
+            })
+            .join(" ")
+        : "";
+
+    if (pathD) {
+      g.append("g")
+        .attr("class", "line-group")
+        .append("path")
+        .attr("class", "narrative-line")
+        .attr("fill", "none")
+        .attr("stroke", TIME_CONFIG.track.color)
+        .attr("stroke-width", TIME_CONFIG.track.strokeWidth)
+        .attr("stroke-opacity", TIME_CONFIG.track.opacity)
+        .attr("stroke-linecap", "round")
+        .attr("d", pathD);
+    }
+
+    // Create labels group
+    const labelsGroup = g.append("g").attr("class", "labels");
+
+    // Create points group
+    const pointsGroup = g.append("g").attr("class", "points-group");
+
+    // Add points with interactions
+    handlePointInteractions(
+      pointsGroup,
+      dataPoints,
+      labelsGroup,
+      xScale,
+      yScale,
+      publishX,
+    );
+
+    // Apply selection if it exists
+    if (selectedEventId !== null && selectedEventId !== undefined) {
+      updateSelectedEventStyles();
+    }
+    bridge?.onRender?.(svgRef.current);
+  }, [
+    events,
+    bridge,
+    metadata,
+    showReference,
+    referenceLabel,
+    minHeight,
+    selectedEventId,
+    updateSelectedEventStyles,
+    renderLeadTitles,
+    renderGuideLines,
+    handlePointInteractions,
+  ]);
+
+  // Apply selection styles when selection changes
+  useEffect(() => {
+    if (svgRef.current) {
+      updateSelectedEventStyles();
+    }
+  }, [selectedEventId, updateSelectedEventStyles]);
+
+  // Initial setup and resize handling (observe container + window)
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    let frame = 0;
+    let lastWidth = containerRef.current.clientWidth;
+    let lastHeight = containerRef.current.clientHeight;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateVisualization);
+    };
+    const resizeObserver = new ResizeObserver(() => {
+      const width = containerRef.current?.clientWidth ?? 0,
+        height = containerRef.current?.clientHeight ?? 0;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      lastHeight = height;
+      schedule();
+    });
+    // Observe both container and its parent (for layout-driven width changes)
+    resizeObserver.observe(containerRef.current);
+    if (containerRef.current.parentElement) {
+      resizeObserver.observe(containerRef.current.parentElement);
+    }
+    resizeObserverRef.current = resizeObserver;
+
+    const handleWindowResize = () => {
+      schedule();
+    };
+    window.addEventListener("resize", handleWindowResize);
+
+    updateVisualization();
+
+    return () => {
+      window.removeEventListener("resize", handleWindowResize);
+      cancelAnimationFrame(frame);
+      resizeObserverRef.current?.disconnect();
+    };
+  }, [updateVisualization]);
+
+  return (
+    <div
+      className="w-full h-full overflow-scroll"
+      style={{ scrollbarGutter: "stable" }}
+    >
+      <div className="w-full">
+        <div
+          ref={headerRef}
+          style={{ height: `${TIME_CONFIG.header.height}px` }}
+          className="bg-white sticky top-0 z-10 shadow-sm"
+        />
+        <div ref={containerRef} className="w-full">
+          <svg
+            ref={svgRef}
+            className="w-full"
+            preserveAspectRatio="xMinYMin slice"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

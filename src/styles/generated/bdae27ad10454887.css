@@ -1,0 +1,6 @@
+.st-original :is(.z-20) { z-index: 20
+}
+.st-original :is(.z-30) { z-index: 30
+}
+.st-original :is(.z-40) { z-index: 40
+}

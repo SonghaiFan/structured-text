@@ -1,0 +1,85 @@
+.st-timeplot {
+  min-width: 0;
+  background: white;
+}
+.st-native-time {
+  height: 480px;
+  min-width: 0;
+}
+.st-native-time [data-time-target]:focus-visible {
+  outline: 2px solid #3b82f6;
+}
+.st-time-range-panel,
+.st-time-unknown {
+  padding: 10px 14px;
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+}
+.st-time-range-panel summary {
+  cursor: pointer;
+}
+.st-time-range button,
+.st-time-unknown button {
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.st-time-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e8e2;
+}
+.st-time-range label {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  gap: 3px;
+  min-width: 0;
+}
+.st-time-range input[type="datetime-local"] {
+  border: 1px solid #ccd8d0;
+  border-radius: 4px;
+  padding: 4px;
+  max-width: 100%;
+  width: 205px;
+}
+.st-time-range button {
+  font-size: 11px;
+}
+.st-time-range .st-time-unknown-control {
+  flex-direction: row;
+  align-items: center;
+  padding: 4px;
+}
+.st-time-range p {
+  font-size: 12px;
+  margin: 0;
+  flex-basis: 100%;
+}
+.st-time-unknown {
+  border-top: 1px dashed #d8ded5;
+  padding: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.st-time-unknown h3 {
+  font-size: 12px;
+  flex-basis: 100%;
+  margin: 0;
+}
+.st-time-unknown button {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.st-time-unknown button[aria-pressed="true"] {
+  background: #e3f0e8;
+  border-color: #17695e;
+}

@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "title": "A fictional garden reading room",
+    "description": "Authored synthetic adapter fixture; no real people, study observations or news excerpts.",
+    "author": "Structured Text contributors",
+    "license": "MIT",
+    "synthetic": true,
+    "publishDate": "2026-02-02",
+    "imageUrl": null
+  },
+  "events": [
+    {
+      "index": 1,
+      "text": "Mira sketches a reading room beside the town garden.",
+      "short_text": "Mira sketches a reading room beside the town garden.",
+      "lead_title": "Reading room: step 1",
+      "temporal_anchoring": {
+        "real_time": "2026-01-03",
+        "narrative_time": 1
+      },
+      "entities": [
+        {
+          "id": "person-mira",
+          "name": "Mira",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "design"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "text": "Before the sketch, Jo had collected ideas at the winter workshop.",
+      "short_text": "Before the sketch, Jo had collected ideas at the winter workshop.",
+      "lead_title": "Reading room: step 2",
+      "temporal_anchoring": {
+        "real_time": [
+          "2025-12-12",
+          "2025-12-14"
+        ],
+        "narrative_time": 2
+      },
+      "entities": [
+        {
+          "id": "person-jo",
+          "name": "Jo",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "planning"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "text": "The garden group offers a quiet corner for the room.",
+      "short_text": "The garden group offers a quiet corner for the room.",
+      "lead_title": "Reading room: step 3",
+      "temporal_anchoring": {
+        "real_time": "2026-01-10",
+        "narrative_time": 3
+      },
+      "entities": [
+        {
+          "id": "group-garden",
+          "name": "Garden group",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "space"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "text": "Mira and Jo compare two shelf arrangements.",
+      "short_text": "Mira and Jo compare two shelf arrangements.",
+      "lead_title": "Reading room: step 4",
+      "temporal_anchoring": {
+        "real_time": [
+          "2026-01-12",
+          "2026-01-14"
+        ],
+        "narrative_time": 4
+      },
+      "entities": [
+        {
+          "id": "person-mira",
+          "name": "Mira",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "design"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "text": "An undated note suggests leaving a wide path between tables.",
+      "short_text": "An undated note suggests leaving a wide path between tables.",
+      "lead_title": "Reading room: step 5",
+      "temporal_anchoring": {
+        "real_time": null,
+        "narrative_time": 5
+      },
+      "entities": [
+        {
+          "id": "person-jo",
+          "name": "Jo",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "access"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "text": "The garden group builds a small cardboard model.",
+      "short_text": "The garden group builds a small cardboard model.",
+      "lead_title": "Reading room: step 6",
+      "temporal_anchoring": {
+        "real_time": "2026-01-20",
+        "narrative_time": 6
+      },
+      "entities": [
+        {
+          "id": "group-garden",
+          "name": "Garden group",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "workshop"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "text": "Jo moves the reading lamp after trying the model.",
+      "short_text": "Jo moves the reading lamp after trying the model.",
+      "lead_title": "Reading room: step 7",
+      "temporal_anchoring": {
+        "real_time": "2026-01-22",
+        "narrative_time": 7
+      },
+      "entities": [
+        {
+          "id": "person-jo",
+          "name": "Jo",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "design"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "text": "Mira opens the fictional reading room for a shared afternoon.",
+      "short_text": "Mira opens the fictional reading room for a shared afternoon.",
+      "lead_title": "Reading room: step 8",
+      "temporal_anchoring": {
+        "real_time": "2026-02-01",
+        "narrative_time": 8
+      },
+      "entities": [
+        {
+          "id": "person-mira",
+          "name": "Mira",
+          "social_role": "fictional character or group"
+        }
+      ],
+      "topic": {
+        "main_topic": "Reading room",
+        "sub_topic": [
+          "opening"
+        ],
+        "sentiment": {
+          "polarity": "neutral",
+          "intensity": 0
+        }
+      }
+    }
+  ]
+}

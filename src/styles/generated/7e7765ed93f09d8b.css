@@ -1,0 +1,8 @@
+.st-original :is(.snap-y) { scroll-snap-type: y var(--tw-scroll-snap-strictness)
+}
+.st-original :is(.snap-mandatory) { --tw-scroll-snap-strictness: mandatory
+}
+.st-original :is(.snap-center) { scroll-snap-align: center
+}
+.st-original :is(.columns-1) { columns: 1
+}

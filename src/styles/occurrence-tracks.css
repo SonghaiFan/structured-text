@@ -1,0 +1,19 @@
+.st-occurrences {
+  min-width: 0;
+  background: white;
+}
+.st-native-occurrences {
+  height: 480px;
+  min-width: 0;
+}
+.st-native-occurrences [role="button"]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+.st-occurrence-note {
+  padding: 8px 14px;
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  color: #64748b;
+}

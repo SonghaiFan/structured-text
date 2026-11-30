@@ -1,0 +1,135 @@
+.st-workbench {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 400px;
+  border: 1px solid #cbd8cf;
+  border-radius: 12px;
+  background: #f3f5ef;
+  overflow: hidden;
+  color: #243e3a;
+}
+.st-workbench * {
+  box-sizing: border-box;
+}
+.st-workbench-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #d5ded6;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.st-workbench-toolbar strong {
+  margin-right: auto;
+}
+.st-workbench-toolbar button,
+.st-workbench-tabs button {
+  font: inherit;
+  border: 1px solid #cad7cd;
+  background: white;
+  color: inherit;
+  border-radius: 5px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+.st-workbench-toolbar button[aria-pressed="true"],
+.st-workbench-tabs button[aria-selected="true"] {
+  background: #dcebe2;
+  border-color: #4e7c65;
+}
+.st-workbench-outer {
+  flex: 1;
+  min-height: 0;
+}
+.st-workbench-reader {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  min-width: 0;
+}
+.st-workbench-analysis {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.st-workbench-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.st-workbench-tabs[hidden],
+.st-workbench-view[hidden] {
+  display: none;
+}
+.st-workbench-views {
+  flex: 1;
+  min-height: 0;
+}
+.st-workbench-view {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  min-width: 0;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.st-workbench-view-title {
+  font-size: 12px;
+  color: #567365;
+  margin: 0 0 10px;
+}
+.st-workbench-handle {
+  background: #e0e8de;
+  position: relative;
+  flex: 0 0 10px;
+  touch-action: none;
+}
+.st-workbench-handle::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  background: #a8bdae;
+}
+.st-workbench-handle[data-resize-handle-active] {
+  background: #87b69d;
+}
+.st-workbench-handle:focus-visible,
+.st-workbench button:focus-visible {
+  outline: 3px solid #b57521;
+  outline-offset: -3px;
+}
+.st-workbench [data-panel] {
+  min-width: 0;
+  min-height: 0;
+}
+.st-workbench-reader > .st-reader {
+  height: 100%;
+}
+.st-workbench-view .st-timeplot,
+.st-workbench-view .st-relation-graph,
+.st-workbench-view .st-occurrences {
+  margin: 0;
+}
+.st-workbench-view .st-graph-scroll {
+  max-height: 300px;
+}
+.st-workbench-view .st-occurrence-scroll {
+  max-height: 300px;
+}
+.st-workbench-view .st-time-scroll {
+  max-height: 300px;
+}
+
+/* The original NarrativePanels owns panel borders, handles and expand controls. */
+.st-workbench-native {flex:1;min-height:0;min-width:0;}
+.st-workbench-native .st-workbench-view {padding:0;border:0;border-radius:0;background:white;}
+.st-workbench-native .st-workbench-view-title {padding:8px 40px 8px 12px;}

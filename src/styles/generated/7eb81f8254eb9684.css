@@ -1,0 +1,4 @@
+.st-original :is(.columns-2) { columns: 2
+}
+.st-original :is(.break-inside-avoid) { break-inside: avoid
+}

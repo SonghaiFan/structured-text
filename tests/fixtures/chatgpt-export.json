@@ -1,0 +1,774 @@
+[
+  {
+    "id": "demo-export-1",
+    "conversation_id": "demo-export-1",
+    "title": "Reading room layout",
+    "create_time": 1761955200,
+    "update_time": 1762560000,
+    "current_node": "demo-export-1-message-6",
+    "mapping": {
+      "demo-export-1-root": {
+        "id": "demo-export-1-root",
+        "parent": null,
+        "children": [
+          "demo-export-1-message-1"
+        ],
+        "message": null
+      },
+      "demo-export-1-message-1": {
+        "id": "demo-export-1-message-1",
+        "parent": "demo-export-1-root",
+        "children": [
+          "demo-export-1-message-2"
+        ],
+        "message": {
+          "id": "demo-export-1-message-1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1761955200,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How can a reading room support quiet study?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-1-message-2": {
+        "id": "demo-export-1-message-2",
+        "parent": "demo-export-1-message-1",
+        "children": [
+          "demo-export-1-message-3"
+        ],
+        "message": {
+          "id": "demo-export-1-message-2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1761955290,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Separate quiet desks from group tables."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-1-message-3": {
+        "id": "demo-export-1-message-3",
+        "parent": "demo-export-1-message-2",
+        "children": [
+          "demo-export-1-message-4"
+        ],
+        "message": {
+          "id": "demo-export-1-message-3",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1761955380,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Keep the central aisle clear."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-1-message-4": {
+        "id": "demo-export-1-message-4",
+        "parent": "demo-export-1-message-3",
+        "children": [
+          "demo-export-1-message-5",
+          "demo-export-1-message-6"
+        ],
+        "message": {
+          "id": "demo-export-1-message-4",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1761955470,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Could you suggest a second layout?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-1-message-5": {
+        "id": "demo-export-1-message-5",
+        "parent": "demo-export-1-message-4",
+        "children": [],
+        "message": {
+          "id": "demo-export-1-message-5",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1761955560,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Add a small reading corner."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-1-message-6": {
+        "id": "demo-export-1-message-6",
+        "parent": "demo-export-1-message-4",
+        "children": [],
+        "message": {
+          "id": "demo-export-1-message-6",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762560000,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Compare the layout with a simple floor plan."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      }
+    },
+    "is_archived": false,
+    "is_starred": false,
+    "default_model_slug": "demo-model",
+    "conversation_template_id": null,
+    "is_do_not_remember": false,
+    "is_read_only": false,
+    "is_study_mode": false,
+    "memory_scope": "global_enabled",
+    "pinned_time": null,
+    "plugin_ids": null,
+    "voice": null
+  },
+  {
+    "id": "demo-export-2",
+    "conversation_id": "demo-export-2",
+    "title": "Community garden plan",
+    "create_time": 1762041600,
+    "update_time": 1762041960,
+    "current_node": "demo-export-2-message-4",
+    "mapping": {
+      "demo-export-2-root": {
+        "id": "demo-export-2-root",
+        "parent": null,
+        "children": [
+          "demo-export-2-message-1"
+        ],
+        "message": null
+      },
+      "demo-export-2-message-1": {
+        "id": "demo-export-2-message-1",
+        "parent": "demo-export-2-root",
+        "children": [
+          "demo-export-2-message-2"
+        ],
+        "message": {
+          "id": "demo-export-2-message-1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762041600,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How should we plan a shared garden?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-2-message-2": {
+        "id": "demo-export-2-message-2",
+        "parent": "demo-export-2-message-1",
+        "children": [
+          "demo-export-2-message-3"
+        ],
+        "message": {
+          "id": "demo-export-2-message-2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762041690,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Start with a shared planting plan."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-2-message-3": {
+        "id": "demo-export-2-message-3",
+        "parent": "demo-export-2-message-2",
+        "children": [
+          "demo-export-2-message-4"
+        ],
+        "message": {
+          "id": "demo-export-2-message-3",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762041780,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Reserve a path for easy access."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-2-message-4": {
+        "id": "demo-export-2-message-4",
+        "parent": "demo-export-2-message-3",
+        "children": [],
+        "message": {
+          "id": "demo-export-2-message-4",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762041870,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Choose seasonal plants."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      }
+    },
+    "is_archived": false,
+    "is_starred": false,
+    "default_model_slug": "demo-model",
+    "conversation_template_id": null,
+    "is_do_not_remember": false,
+    "is_read_only": false,
+    "is_study_mode": false,
+    "memory_scope": "global_enabled",
+    "pinned_time": null,
+    "plugin_ids": null,
+    "voice": null
+  },
+  {
+    "id": "demo-export-3",
+    "conversation_id": "demo-export-3",
+    "title": "Reading room feedback",
+    "create_time": 1762128000,
+    "update_time": 1762128360,
+    "current_node": "demo-export-3-message-4",
+    "mapping": {
+      "demo-export-3-root": {
+        "id": "demo-export-3-root",
+        "parent": null,
+        "children": [
+          "demo-export-3-message-1"
+        ],
+        "message": null
+      },
+      "demo-export-3-message-1": {
+        "id": "demo-export-3-message-1",
+        "parent": "demo-export-3-root",
+        "children": [
+          "demo-export-3-message-2"
+        ],
+        "message": {
+          "id": "demo-export-3-message-1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762128000,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How can we gather feedback on the reading room?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-3-message-2": {
+        "id": "demo-export-3-message-2",
+        "parent": "demo-export-3-message-1",
+        "children": [
+          "demo-export-3-message-3"
+        ],
+        "message": {
+          "id": "demo-export-3-message-2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762128090,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Ask readers about desk placement."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-3-message-3": {
+        "id": "demo-export-3-message-3",
+        "parent": "demo-export-3-message-2",
+        "children": [
+          "demo-export-3-message-4"
+        ],
+        "message": {
+          "id": "demo-export-3-message-3",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762128180,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Compare quiet and group areas."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-3-message-4": {
+        "id": "demo-export-3-message-4",
+        "parent": "demo-export-3-message-3",
+        "children": [],
+        "message": {
+          "id": "demo-export-3-message-4",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762128270,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Summarize suggestions by topic."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      }
+    },
+    "is_archived": false,
+    "is_starred": false,
+    "default_model_slug": "demo-model",
+    "conversation_template_id": null,
+    "is_do_not_remember": false,
+    "is_read_only": false,
+    "is_study_mode": false,
+    "memory_scope": "global_enabled",
+    "pinned_time": null,
+    "plugin_ids": null,
+    "voice": null
+  },
+  {
+    "id": "demo-export-4",
+    "conversation_id": "demo-export-4",
+    "title": "Garden workshop",
+    "create_time": 1762214400,
+    "update_time": 1762214760,
+    "current_node": "demo-export-4-message-4",
+    "mapping": {
+      "demo-export-4-root": {
+        "id": "demo-export-4-root",
+        "parent": null,
+        "children": [
+          "demo-export-4-message-1"
+        ],
+        "message": null
+      },
+      "demo-export-4-message-1": {
+        "id": "demo-export-4-message-1",
+        "parent": "demo-export-4-root",
+        "children": [
+          "demo-export-4-message-2"
+        ],
+        "message": {
+          "id": "demo-export-4-message-1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762214400,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How can a workshop help plan the garden?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-4-message-2": {
+        "id": "demo-export-4-message-2",
+        "parent": "demo-export-4-message-1",
+        "children": [
+          "demo-export-4-message-3"
+        ],
+        "message": {
+          "id": "demo-export-4-message-2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762214490,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Invite participants to sketch planting areas."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-4-message-3": {
+        "id": "demo-export-4-message-3",
+        "parent": "demo-export-4-message-2",
+        "children": [
+          "demo-export-4-message-4"
+        ],
+        "message": {
+          "id": "demo-export-4-message-3",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762214580,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Discuss the sketches in small groups."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-4-message-4": {
+        "id": "demo-export-4-message-4",
+        "parent": "demo-export-4-message-3",
+        "children": [],
+        "message": {
+          "id": "demo-export-4-message-4",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762214670,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Record the agreed changes."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      }
+    },
+    "is_archived": false,
+    "is_starred": false,
+    "default_model_slug": "demo-model",
+    "conversation_template_id": null,
+    "is_do_not_remember": false,
+    "is_read_only": false,
+    "is_study_mode": false,
+    "memory_scope": "global_enabled",
+    "pinned_time": null,
+    "plugin_ids": null,
+    "voice": null
+  },
+  {
+    "id": "demo-export-5",
+    "conversation_id": "demo-export-5",
+    "title": "Workshop notes",
+    "create_time": 1762300800,
+    "update_time": 1762301160,
+    "current_node": "demo-export-5-message-4",
+    "mapping": {
+      "demo-export-5-root": {
+        "id": "demo-export-5-root",
+        "parent": null,
+        "children": [
+          "demo-export-5-message-1"
+        ],
+        "message": null
+      },
+      "demo-export-5-message-1": {
+        "id": "demo-export-5-message-1",
+        "parent": "demo-export-5-root",
+        "children": [
+          "demo-export-5-message-2"
+        ],
+        "message": {
+          "id": "demo-export-5-message-1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762300800,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How should workshop notes be organized?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-5-message-2": {
+        "id": "demo-export-5-message-2",
+        "parent": "demo-export-5-message-1",
+        "children": [
+          "demo-export-5-message-3"
+        ],
+        "message": {
+          "id": "demo-export-5-message-2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762300890,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Group notes by the questions discussed."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-5-message-3": {
+        "id": "demo-export-5-message-3",
+        "parent": "demo-export-5-message-2",
+        "children": [
+          "demo-export-5-message-4"
+        ],
+        "message": {
+          "id": "demo-export-5-message-3",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762300980,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Link each suggestion to the relevant sketch."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      },
+      "demo-export-5-message-4": {
+        "id": "demo-export-5-message-4",
+        "parent": "demo-export-5-message-3",
+        "children": [],
+        "message": {
+          "id": "demo-export-5-message-4",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1762301070,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Keep unresolved questions visible."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {},
+          "recipient": "all",
+          "channel": null
+        }
+      }
+    },
+    "is_archived": false,
+    "is_starred": false,
+    "default_model_slug": "demo-model",
+    "conversation_template_id": null,
+    "is_do_not_remember": false,
+    "is_read_only": false,
+    "is_study_mode": false,
+    "memory_scope": "global_enabled",
+    "pinned_time": null,
+    "plugin_ids": null,
+    "voice": null
+  }
+]

@@ -1,0 +1,73 @@
+.st-relation-graph {
+  border: 1px solid #d3ddd9;
+  border-radius: 12px;
+  background: #fbfcfa;
+  padding: 14px;
+  min-width: 0;
+  color: #243e3a;
+}
+.st-relation-graph header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.st-relation-graph h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.st-relation-graph header span,
+.st-graph-note {
+  font-size: 12px;
+  color: #5e726d;
+}
+.st-native-graph {
+  position: relative;
+  height: 340px;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e1e7e3;
+  border-radius: 6px;
+}
+.st-native-graph > .h-full {
+  height: 100%;
+}
+.st-native-graph [data-native-renderer] > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.st-native-graph [data-graph-target]:focus-visible {
+  outline: 3px solid #2563eb;
+}
+.st-native-graph [data-external="true"] {
+  border-style: dashed;
+}
+.st-native-graph [data-graph-preview] {
+  max-height: 260px;
+  overflow: hidden;
+}
+.st-graph-edges {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.st-graph-edges summary {
+  cursor: pointer;
+}
+.st-graph-edges button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 6px;
+  padding: 7px;
+  border: 1px solid #d6dfd9;
+  border-radius: 5px;
+  background: white;
+  color: inherit;
+}
+.st-graph-edges button[aria-pressed="true"] {
+  background: #fff0df;
+}

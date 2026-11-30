@@ -1,0 +1,4 @@
+.st-original :is(.focus\:bg-accent:focus) { background-color: hsl(var(--accent))
+}
+.st-original :is(.focus\:text-accent-foreground:focus) { color: hsl(var(--accent-foreground))
+}

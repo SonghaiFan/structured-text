@@ -1,0 +1,51 @@
+/* Hide scrollbar for Chrome, Safari and Opera */
+.st-original .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.st-original .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+
+@keyframes flyIn {
+  from {
+    opacity: 0;
+    transform: translate(
+      calc(cos(var(--fly-angle)) * 100px),
+      calc(sin(var(--fly-angle)) * 100px)
+    );
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes flyOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+      calc(cos(var(--fly-angle)) * -100px),
+      calc(sin(var(--fly-angle)) * -100px)
+    );
+  }
+}
+
+/* Add these to your existing @layer utilities if you have one, 
+   or create it if you don't */
+@layer utilities {
+  .st-original .animate-fly-in {
+    animation: flyIn 0.3s ease-out forwards;
+  }
+  
+  .st-original .animate-fly-out {
+    animation: flyOut 0.3s ease-out forwards;
+  }
+}

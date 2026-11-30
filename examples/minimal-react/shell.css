@@ -1,0 +1,9 @@
+/* Only the surrounding demo shell. All component UI comes from the package stylesheet. */
+body { margin:0; background:#fafafa; }
+.demo-shell { max-width:1400px; margin:0 auto; padding:24px; font-family:system-ui,sans-serif; color:#20252a; }
+.demo-shell > h1 { font-size:24px; margin:0 0 8px; }
+.demo-shell > p { color:#56616b; }
+.demo-controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:12px 0; }
+.demo-controls button, .demo-controls input { font:inherit; padding:6px 10px; border:1px solid #bbb; border-radius:6px; background:white; }
+.demo-controls button[aria-pressed=true] { border-color:#243e3a; background:#e9f0ed; }
+.demo-controls output { font:12px monospace; overflow-wrap:anywhere; }

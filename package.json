@@ -1,0 +1,115 @@
+{
+  "name": "structured-text",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types/src/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/src/react/index.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles/reader.css": "./dist/styles/reader.css",
+    "./styles/time-plot.css": "./dist/styles/time-plot.css",
+    "./styles/relation-graph.css": "./dist/styles/relation-graph.css",
+    "./styles/occurrence-tracks.css": "./dist/styles/occurrence-tracks.css",
+    "./styles/cards.css": "./dist/styles/cards.css",
+    "./styles/overview.css": "./dist/styles/overview.css",
+    "./styles/workbench.css": "./dist/styles/workbench.css",
+    "./styles/explorer.css": "./dist/styles/explorer.css",
+    "./styles/collection.css": "./dist/styles/collection.css",
+    "./styles/conversation.css": "./dist/styles/conversation.css"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "vite example --config vite.example.config.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build:example": "npm run build:site",
+    "format": "prettier --write src example/*.tsx example/*.css tests README.md",
+    "build": "npm run build:styles && vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "build:styles": "node scripts/original-styles.mjs",
+    "docs": "node --import tsx scripts/generate-docs.ts",
+    "prepare:consumer": "npm run build && node scripts/prepare-minimal.mjs",
+    "build:consumer": "npm --prefix examples/minimal-react run build",
+    "build:site": "npm run docs && vite build example --config vite.example.config.ts",
+    "preview": "vite preview example --config vite.example.config.ts",
+    "notices": "node scripts/generate-third-party-licenses.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "marked": "^18.2.0",
+    "prettier": "^3.9.10",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "6.7.2",
+    "@fortawesome/free-solid-svg-icons": "6.7.2",
+    "@fortawesome/react-fontawesome": "0.2.2",
+    "@radix-ui/react-select": "2.1.6",
+    "clsx": "^2.1.1",
+    "d3": "7.9.0",
+    "d3-dag": "1.1.0",
+    "d3-transition": "^3.0.1",
+    "fuse.js": "7.1.0",
+    "lucide-react": "0.476.0",
+    "react-icons": "5.3.0",
+    "react-resizable-panels": "2.1.7",
+    "tailwind-merge": "^3.7.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "examples/minimal-react/README.md",
+    "examples/minimal-react/*.tsx",
+    "examples/minimal-react/*.ts",
+    "examples/minimal-react/*.css",
+    "examples/minimal-react/*.mjs",
+    "examples/minimal-react/*.html",
+    "examples/minimal-react/package.json",
+    "examples/minimal-react/tsconfig.json",
+    "docs/README.md",
+    "docs/getting-started.md",
+    "docs/api.md",
+    "docs/foundation.md",
+    "docs/reader.md",
+    "docs/time-plot.md",
+    "docs/relation-graph.md",
+    "docs/occurrence-tracks.md",
+    "docs/composition.md",
+    "docs/workbench.md",
+    "docs/gallery.md",
+    "docs/gallery-api.md",
+    "docs/bundling.md",
+    "docs/maintaining.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "THIRD_PARTY_LICENSES.txt"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/react/register-transitions.js",
+    "./src/react/register-transitions.ts"
+  ],
+  "description": "React components for linked reading and visualization of structured, time-dependent text.",
+  "keywords": [
+    "react",
+    "visualization",
+    "structured-text",
+    "timeline",
+    "text-analysis"
+  ],
+  "license": "MIT"
+}

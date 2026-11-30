@@ -1,0 +1,4 @@
+.st-original :is(.disabled\:cursor-not-allowed:disabled) { cursor: not-allowed
+}
+.st-original :is(.disabled\:opacity-50:disabled) { opacity: 0.5
+}

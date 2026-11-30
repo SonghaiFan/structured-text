@@ -1,0 +1,4 @@
+.st-original :is(.bg-muted) { background-color: hsl(var(--muted))
+}
+.st-original :is(.bg-popover) { background-color: hsl(var(--popover))
+}

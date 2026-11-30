@@ -1,0 +1,12 @@
+.st-original :is(.data-\[disabled\]\:pointer-events-none[data-disabled]) { pointer-events: none
+}
+.st-original :is(.data-\[side\=bottom\]\:translate-y-1[data-side=bottom]) { --tw-translate-y: 0.25rem; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+.st-original :is(.data-\[side\=left\]\:-translate-x-1[data-side=left]) { --tw-translate-x: -0.25rem; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+.st-original :is(.data-\[side\=right\]\:translate-x-1[data-side=right]) { --tw-translate-x: 0.25rem; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+.st-original :is(.data-\[side\=top\]\:-translate-y-1[data-side=top]) { --tw-translate-y: -0.25rem; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+.st-original :is(.data-\[disabled\]\:opacity-50[data-disabled]) { opacity: 0.5
+}

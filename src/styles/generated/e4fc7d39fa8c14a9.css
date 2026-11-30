@@ -1,0 +1,4 @@
+.st-original :is(.min-w-\[8rem\]) { min-width: 8rem
+}
+.st-original :is(.min-w-\[var\(--radix-select-trigger-width\)\]) { min-width: var(--radix-select-trigger-width)
+}

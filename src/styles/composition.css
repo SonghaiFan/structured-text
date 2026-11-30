@@ -1,0 +1,65 @@
+.st-overview {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  align-items: start;
+  grid-template-columns: minmax(0, var(--st-content-ratio)) minmax(
+      0,
+      var(--st-overview-ratio)
+    );
+  grid-template-areas: "content overview";
+}
+.st-overview-content {
+  grid-area: content;
+  min-width: 0;
+}
+.st-overview-aside {
+  grid-area: overview;
+  min-width: 0;
+}
+.st-overview[data-position="start"] {
+  grid-template-columns: minmax(0, var(--st-overview-ratio)) minmax(
+      0,
+      var(--st-content-ratio)
+    );
+  grid-template-areas: "overview content";
+}
+.st-overview[data-layout="stacked"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "content" "overview";
+}
+.st-overview[data-layout="stacked"][data-position="start"] {
+  grid-template-areas: "overview" "content";
+}
+.st-cards {
+  min-width: 0;
+  position: relative;
+  background: white;
+}
+.st-native-cards {
+  height: 480px;
+  min-width: 0;
+}
+.st-cards [data-card-target][data-selected="true"] > article {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+.st-cards-note {
+  font: 12px/1.5 system-ui;
+  color: #64748b;
+  padding: 8px;
+}
+.st-cards :focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+@media (max-width: 800px) {
+  .st-overview,
+  .st-overview[data-position="start"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "content" "overview";
+  }
+  .st-overview[data-position="start"] {
+    grid-template-areas: "overview" "content";
+  }
+}

@@ -1,0 +1,74 @@
+.st-original [data-panel-group-direction="horizontal"] > [data-panel-resize-handle-id] {
+  width: 2px;
+  margin: 0 4px;
+}
+.st-original [data-panel-group-direction="vertical"] > [data-panel-resize-handle-id] {
+  height: 2px;
+  margin: 4px 0;
+}
+.st-original [data-panel-resize-handle-id] {
+  background-color: #e5e7eb;
+  transition: background-color 0.2s;
+}
+.st-original [data-panel-resize-handle-id]:hover {
+  background-color: #d1d5db;
+}
+.st-original [data-panel-resize-handle-id][data-resize-handle-active] {
+  background-color: #9ca3af;
+  transition: background-color 0s;
+}
+.st-original .custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.st-original .custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+.st-original .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+.st-original .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+.st-original .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.st-original .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+@keyframes flyIn {
+  from {
+    opacity: 0;
+    transform: translate(
+      calc(cos(var(--fly-angle)) * 100px),
+      calc(sin(var(--fly-angle)) * 100px)
+    );
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes flyOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+      calc(cos(var(--fly-angle)) * -100px),
+      calc(sin(var(--fly-angle)) * -100px)
+    );
+  }
+}
+@layer utilities {.st-original .animate-fly-in {
+    animation: flyIn 0.3s ease-out forwards;
+  }
+}
+@layer utilities {.st-original .animate-fly-out {
+    animation: flyOut 0.3s ease-out forwards;
+  }
+}
